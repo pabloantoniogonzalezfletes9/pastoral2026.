@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastoral Juvenil - Entrada</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav>
+        <button id="btnNavAsistencia" class="active" onclick="cambiarPantalla('asistencia')">🔐 Iniciar Sesión / Asistencia</button>
+        <button id="btnNavRegistro" onclick="cambiarPantalla('registro')">✍️ Registrarse (1ra Vez)</button>
+        <button id="btnNavLista" onclick="cambiarPantalla('lista')">👥 Quiénes Vinieron</button>
+    </nav>
+
+    <div class="container">
+        
+        <div id="mensaje"></div>
+
+        <div id="sec-asistencia" class="seccion active">
+            <div class="login-box">
+                <div class="avatar-icon">⛪</div>
+                <h2>Encuentro Pastoral</h2>
+                <p class="login-subtitle">Ingresa tu código único de 4 dígitos para ingresar</p>
+                
+                <form id="formAutoasistencia">
+                    <div class="form-group">
+                        <input type="text" id="codigoAsistencia" placeholder="0 0 0 0" maxlength="4" autocomplete="off" required>
+                    </div>
+                    <button type="submit" class="btn-submit btn-login">Marcar Mi Asistencia 🏃‍♂️</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="sec-registro" class="seccion">
+            <h2>📝 Inscripción Inicial</h2>
+            <form id="formRegistroJoven">
+                <div class="form-group">
+                    <label for="nombreRegistro">Introduce tu Nombre Completo:</label>
+                    <input type="text" id="nombreRegistro" placeholder="Ej: Juan Mendoza" autocomplete="off" required>
+                </div>
+                <button type="submit" class="btn-submit" style="background-color: #3498db;">Obtener mi Código Único 🔑</button>
+            </form>
+        </div>
+
+        <div id="sec-lista" class="seccion">
+            <h2>👥 Asistentes de Hoy</h2>
+            <ul id="listaUsuarios" class="lista-asistencia">
+                </ul>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
